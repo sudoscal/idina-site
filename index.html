@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>idina.site — перенос с WB и Ozon на свой сайт, PWA и MAX / VK</title>
+  <meta name="description" content="Иди на свой сайт: перенос каталога с Wildberries и Ozon на сайт/PWA, витрина в MAX и VK, защита маржи от автоакций. Без запрещённых QR-вкладышей и привязки к Telegram.">
+  <meta name="theme-color" content="#111827">
+  <link rel="canonical" href="https://idina.site/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="idina.site — хватит кормить маркетплейсы">
+  <meta property="og:description" content="Свой сайт/PWA + витрина в MAX и VK за 48 часов. Защита от автоакций WB и Ozon и честный калькулятор экономики.">
+  <meta property="og:image" content="https://idina.site/icons/icon-512.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "idina.site",
+    "description": "Перенос каталога с Wildberries и Ozon на собственный сайт/PWA, витрины в MAX и VK, настройка защиты маржи от автоакций.",
+    "url": "https://idina.site/",
+    "areaServed": "RU"
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">↗</span>
+        <span data-brand>idina.site</span>
+      </a>
+      <nav class="nav">
+        <a href="#services">Пакеты</a>
+        <a href="#calc">Экономика</a>
+        <a href="./calculator.html">Полный калькулятор</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-sm" id="installBtn" hidden>Установить</button>
+        <a href="#contact" class="btn btn-primary btn-sm">Обсудить задачу</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <span class="hero-kicker">РФ-контур · 2027 · PWA без VPN и сторов</span>
+          <h1>Перенос с WB / Ozon на свой сайт, PWA и MAX / VK — и защита маржи от автоакций</h1>
+          <p class="hero-lead">
+            Запускаю независимую витрину из вашего каталога за 48 часов, подключаю СБП / 54-ФЗ и СДЭК, ставлю контроль минимальной цены. Без запрещённых QR-вкладышей и зависимости от Telegram.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Оставить заявку</a>
+            <a href="./calculator.html" class="btn">Открыть калькулятор LTV</a>
+          </div>
+          <div class="ios-hint" id="iosHint">
+            На iPhone: нажмите «Поделиться» в Safari → <strong>«На экран „Домой“»</strong>.
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <div class="fact-val">48 часов</div>
+              <div class="fact-lbl">Средний срок запуска базовой витрины из каталога WB / Ozon</div>
+            </div>
+            <div>
+              <div class="fact-val">100% ваше</div>
+              <div class="fact-lbl">Домен, хостинг, СБП-эквайринг и боты оформляются на ваше ИП / ООО</div>
+            </div>
+            <div>
+              <div class="fact-val">0 штрафов</div>
+              <div class="fact-lbl">Только легальный перевод внешнего трафика — никаких QR в коробках</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Понятные пакеты</h2>
+          <p class="section-sub">Без раздутых агентских смет и многомесячных согласований</p>
+        </div>
+        <div class="grid-3" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Express Calculator -->
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <h2>Экспресс-расчёт: сколько остаётся на повторных заказах</h2>
+          <p class="section-sub">Быстрая прикидка до звонка — все статьи (возвраты, налоги, 6 и 12 мес. LTV) есть в полном калькуляторе</p>
+        </div>
+        <div class="card">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="cTicket">Средний чек, ₽</label>
+              <input type="number" id="cTicket" value="3500" min="200" max="200000" step="100">
+            </div>
+            <div class="field">
+              <label for="cMpFee">Нагрузка WB / Ozon, %</label>
+              <input type="number" id="cMpFee" value="47" min="15" max="70" step="1">
+            </div>
+            <div class="field">
+              <label for="cRepeats">Повторных заказов в месяц</label>
+              <input type="number" id="cRepeats" value="300" min="10" max="10000" step="10">
+            </div>
+            <div class="calc-result">
+              <div class="calc-res-lbl">Прибавка к прибыли (повторные)</div>
+              <div class="calc-res-val" id="cResultVal">+0 ₽ / мес</div>
+              <div class="calc-res-sub" id="cResultSub"></div>
+            </div>
+          </div>
+          <div class="calc-foot">
+            <span>Учтено: СДЭК 290 ₽, поправка на 8% возвратов, сборка 50 ₽, эквайринг 1,5%, рассылка 4%.</span>
+            <a href="./calculator.html" class="btn btn-sm">Открыть полный калькулятор 6 / 12 мес. →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как проходит работа</h2>
+          <p class="section-sub">Вам не нужно разбираться в серверах, API и вёрстке</p>
+        </div>
+        <div class="grid-4">
+          <div class="step">
+            <div class="step-num">Шаг 1</div>
+            <h3>Короткий аудит</h3>
+            <p>Смотрим ссылку на ваш магазин, средний чек и % возвратов. Честно говорю, сойдётся ли экономика.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">Шаг 2</div>
+            <h3>Сборка за 48 ч</h3>
+            <p>Выгружаю каталог WB / Ozon, поднимаю витрину / PWA, привязываю СБП, кассу и СДЭК.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">Шаг 3</div>
+            <h3>Тестовый заказ</h3>
+            <p>Прогоняем оплату, чек 54-ФЗ, уведомления о заказе и защиту минимальной цены на 5–10 SKU.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">Шаг 4</div>
+            <h3>Передача вам</h3>
+            <p>Отдаю все доступы и короткую инструкцию на 1 страницу. Дальше можно вести самим или на поддержке.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest constraints -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Без подводных камней</h2>
+        </div>
+        <div class="trust-grid">
+          <div class="trust">
+            <h3>Никаких QR-вкладышей в коробки</h3>
+            <p>На WB штраф 50 000 ₽ за бонус за отзыв, на Ozon — 200+ баллов и штрафы до 500K ₽, на ЯМ — падение индекса качества. Переводим только свой внешний трафик.</p>
+          </div>
+          <div class="trust">
+            <h3>Не держу вас в заложниках</h3>
+            <p>Домен, хостинг, эквайринг и боты MAX/VK регистрируются на ваше ИП или ООО. Ключи API могут жить на вашем сервере (self-hosted).</p>
+          </div>
+          <div class="trust">
+            <h3>Не завязано на Telegram</h3>
+            <p>Сайт / PWA работает в РФ напрямую без VPN. Уведомления владельцу дублируются в MAX, VK и Email — каналы не отвалятся разом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>А кто придёт на мой сайт, если маркетплейс даёт готовый трафик?</summary>
+            <p>Никто не советует удалять карточки с WB/Ozon. Рабочая модель — гибрид: маркетплейс приводит 1-го покупателя, а свой сайт/PWA + VK + MAX забирают ваш внешний трафик (блогеры, поиск, соцсети, рассылки) и повторные заказы без 45–55% комиссии.</p>
+          </details>
+          <details>
+            <summary>У меня уже есть ИП и расчётный счёт — зачем мне эквайринг?</summary>
+            <p>На WB/Ozon деньги от покупателей принимает сама площадка. Чтобы принимать оплату на своём сайте или в MAX, нужен интернет-эквайринг (СБП 0,4–0,7% выгоднее карт) и облачная касса по 54-ФЗ. Подключается к любому действующему р/с через ЮKassa, Robokassa или ваш банк.</p>
+          </details>
+          <details>
+            <summary>Нужен ли мне свой программист после запуска?</summary>
+            <p>Нет. Менять цены, остатки и принимать заказы можно с телефона. Эта страница сама работает как PWA — попробуйте нажать «Установить» в шапке и открыть её как обычное приложение.</p>
+          </details>
+          <details>
+            <summary>Насколько безопасно давать API-ключи для контроля автоакций?</summary>
+            <p>Даются только нужные права (цены и акции, без вывода средств). Для тех, кто не хочет передавать ключи в стороннее облако, пакет защиты разворачивается на вашем собственном VPS.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Обсудить задачу</h2>
+          <p class="section-sub">Опишите магазин в 3 строчках — сначала бесплатно проверю, есть ли смысл переезжать в вашем чеке</p>
+        </div>
+        <div class="contact-layout">
+          <form class="card" id="leadForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">Ваше имя</label>
+                <input type="text" id="fName" placeholder="Например, Алексей">
+              </div>
+              <div class="field">
+                <label for="fPackage">Интересующий пакет</label>
+                <select id="fPackage">
+                  <option>Старт: свой сайт / PWA</option>
+                  <option>Защита маржи и автоакций</option>
+                  <option selected>Сайт / PWA + MAX + VK</option>
+                  <option>Пока просто консультация</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fMp">Площадка</label>
+                <select id="fMp">
+                  <option>Wildberries</option>
+                  <option>Ozon</option>
+                  <option>WB + Ozon</option>
+                  <option>WB + Ozon + Яндекс Маркет</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fLink">Ссылка на магазин или число SKU</label>
+                <input type="text" id="fLink" placeholder="Например, 120 SKU, чек ~2 800 ₽">
+              </div>
+              <div class="field form-full">
+                <label for="fContact">Куда ответить (MAX, VK, Email или телефон)</label>
+                <input type="text" id="fContact" required placeholder="@username, vk.com/..., почта или +7...">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Сформировать заявку</button>
+              <button type="button" class="btn" id="btnMailSend">Открыть в почте</button>
+            </div>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+
+          <div class="card">
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Прямые контакты</div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Отвечаю лично, без менеджеров и ботов-автоответчиков.</p>
+            <div class="channels">
+              <a class="channel-link" id="linkMax" href="https://max.ru/" target="_blank" rel="noopener">
+                Написать в MAX <span>Быстрый ответ</span>
+              </a>
+              <a class="channel-link" id="linkVk" href="https://vk.com/" target="_blank" rel="noopener">
+                Написать во ВКонтакте <span>ЛС / сообщество</span>
+              </a>
+              <a class="channel-link" id="linkEmail" href="mailto:hello@idina.site">
+                Email <span>hello@idina.site</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2027 <span data-brand>idina.site</span> · Лёгкое PWA — без сторов и лишних комиссий</div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <a href="./calculator.html" style="text-decoration:none;font-weight:600;color:var(--text-2);">Калькулятор LTV</a>
+        <span class="net-pill" id="netPill"><span class="net-dot"></span><span id="netText">Онлайн</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WB / Ozon vs Свой сайт + MAX / VK — экономика</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --text: #111827;
+    --text-2: #374151;
+    --muted: #6b7280;
+
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --green: #15803d;     /* высокий контраст на белом */
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --gray-bar: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    padding: 24px 16px 56px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Header & Controls Bar */
+  .top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 3px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .group-label { font-size: 12px; color: var(--muted); margin-right: 4px; }
+
+  .chip {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+  }
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.active { background: var(--text); border-color: var(--text); color: #fff; }
+
+  .seg {
+    display: inline-flex; background: #e5e7eb; padding: 3px; border-radius: 9px;
+  }
+  .seg button {
+    border: none; background: transparent; padding: 6px 13px; border-radius: 6px;
+    font-size: 13px; font-weight: 500; color: var(--text-2); cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface); color: var(--text); font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+
+  .cohort-line { font-size: 12.5px; color: var(--muted); }
+  .cohort-line strong { color: var(--text-2); font-weight: 600; }
+
+  /* Card */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .card-title { font-size: 15px; font-weight: 600; }
+  .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  /* 3 KPI cards — strictly consistent number formatting, clear context */
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi-lbl { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; color: var(--text); }
+  .kpi-val.green { color: var(--green); }
+  .kpi-val.red { color: var(--red); }
+  .kpi-ctx { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .kpi-ctx strong { color: var(--text-2); font-weight: 600; }
+
+  /* Charts: side by side, clean zero-based bars */
+  .charts-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+  .chart-bars-grid {
+    display: flex; align-items: flex-end; gap: 18px; height: 210px;
+    padding: 28px 8px 0; border-bottom: 1px solid var(--border-strong);
+    position: relative;
+  }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .bar-val { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; white-space: nowrap; }
+  .bar-val.neg { color: var(--red); }
+  .bar { width: 100%; max-width: 78px; border-radius: 6px 6px 0 0; transition: height .2s ease; min-height: 2px; }
+  .bar-labels { display: flex; gap: 18px; padding: 8px 8px 0; }
+  .bar-lbl { flex: 1; text-align: center; font-size: 12px; color: var(--text-2); line-height: 1.3; }
+
+  /* Horizon chart (1 -> 6 -> 12 months) */
+  .h-groups {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    height: 210px; padding: 28px 4px 0; border-bottom: 1px solid var(--border-strong);
+    align-items: end;
+  }
+  .h-group {
+    display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;
+    padding: 0 6px; border-radius: 8px 8px 0 0;
+  }
+  .h-group.active { background: var(--blue-soft); }
+  .h-pair { display: flex; align-items: flex-end; gap: 8px; height: 100%; width: 100%; justify-content: center; }
+  .h-one { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; flex: 1; max-width: 44px; }
+  .h-one .bar-val { font-size: 10.5px; }
+  .h-one .bar { max-width: 44px; }
+  .h-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 8px; }
+  .h-lbl { text-align: center; font-size: 12px; color: var(--muted); font-weight: 500; }
+  .h-lbl.active { color: var(--blue); font-weight: 700; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  /* Tables — numbers strictly right-aligned */
+  .table-wrap { overflow-x: auto; margin: 0 -20px -18px; }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 13.5px; }
+  th, td { padding: 10px 16px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th { background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 600; border-top: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; padding-left: 20px; }
+  th:last-child, td:last-child { padding-right: 20px; }
+  tbody tr:last-child td { border-bottom: none; }
+  .click-row { cursor: pointer; }
+  .click-row:hover td { background: var(--surface-2); }
+  .click-row.selected td { background: var(--blue-soft); font-weight: 600; }
+
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+  }
+  .tag.good { color: var(--green); background: var(--green-soft); }
+  .tag.mid  { color: var(--amber); background: var(--amber-soft); }
+  .tag.bad  { color: var(--red); background: var(--red-soft); }
+  .pos { color: var(--green); font-weight: 600; }
+  .neg { color: var(--red); font-weight: 600; }
+  .row-total td { font-weight: 700; background: var(--surface-2); border-top: 2px solid var(--border-strong); }
+
+  /* Controls */
+  .params-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; }
+  .param label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-2); margin-bottom: 5px; }
+  .param label strong { color: var(--text); font-weight: 600; }
+  .param input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+  .param-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .custom-input {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted);
+  }
+  .custom-input input {
+    width: 92px; padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 7px;
+    font-size: 13.5px; font-weight: 600; color: var(--text); text-align: right; background: var(--surface);
+  }
+
+  details { margin-top: 12px; }
+  details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--blue); padding: 4px 0; }
+  .extra-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 8px; }
+
+  .notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; font-size: 13px; color: var(--text-2); }
+  .notes-grid h4 { font-size: 13.5px; color: var(--text); margin-bottom: 6px; }
+  .notes-grid ul { padding-left: 18px; display: grid; gap: 5px; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+
+  .btn-export {
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-2);
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .btn-export:hover { background: var(--surface-2); color: var(--text); }
+
+  @media (max-width: 900px) {
+    .kpis, .charts-row, .params-grid, .extra-grid, .notes-grid { grid-template-columns: 1fr; }
+  }
+</style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#111827">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>WB / Ozon vs Свой сайт + MAX / VK</h1>
+      <p class="subtitle">Честный расчёт прибыли на 1 клиента (с учётом повторных заказов и без запрещённых QR-вкладышей)</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;"><a href="./index.html" class="btn-export" style="text-decoration:none;">← К пакетам</a><button class="btn-export" id="exportCsv">Скачать CSV</button></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="group" id="presetGroup">
+      <span class="group-label">Ниша:</span>
+      <button class="chip active" data-preset="default">Дом и авто</button>
+      <button class="chip" data-preset="cosmetics">Косметика и БАДы</button>
+      <button class="chip" data-preset="clothes">Одежда и обувь</button>
+      <button class="chip" data-preset="tech">Техника и мебель</button>
+    </div>
+    <div class="seg" id="horizonSeg">
+      <button data-h="1">1 заказ</button>
+      <button data-h="6" class="active">6 мес.</button>
+      <button data-h="12">12 мес.</button>
+    </div>
+  </div>
+
+  <div class="cohort-line" id="cohortLine"></div>
+
+  <!-- 1. Главный ответ (3 KPI) -->
+  <section class="kpis" id="kpis"></section>
+
+  <!-- 2. Графики: слева текущий горизонт, справа динамика 1 -> 6 -> 12 мес -->
+  <section class="charts-row">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title" id="leftChartTitle">Прибыль с 1 клиента</div>
+          <div class="card-sub" id="leftChartSub">Единая шкала от 0 ₽</div>
+        </div>
+      </div>
+      <div class="chart-bars-grid" id="channelChart"></div>
+      <div class="bar-labels" id="channelLabels"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Рост разницы: 1 заказ → 6 мес. → 12 мес.</div>
+          <div class="card-sub" id="rightChartSub">WB/Ozon против гибрида (выбранный чек)</div>
+        </div>
+      </div>
+      <div class="h-groups" id="horizonChart"></div>
+      <div class="h-labels" id="horizonLabels"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--gray-bar)"></i>WB / Ozon</span>
+        <span><i class="dot" style="background:var(--green)"></i>Гибрид (МП → свой сайт / MAX / VK)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Таблица по 4 чекам + свой чек -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title" id="tableTitle">Сравнение по чекам</div>
+        <div class="card-sub">Клик по строке меняет чек на графиках и в разборе ниже</div>
+      </div>
+      <label class="custom-input">
+        Свой чек:
+        <input type="number" id="customTicket" value="2500" min="200" max="200000" step="100">
+        ₽
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table id="ticketsTable"></table>
+    </div>
+  </section>
+
+  <!-- 4. Разбор 1 заказа (каждая копейка сходится) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title" id="unitTitle">Из чего складывается 1 заказ</div>
+        <div class="card-sub">Построчная проверка: выручка минус все расходы</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="unitTable"></table>
+    </div>
+  </section>
+
+  <!-- 5. Параметры (главные сразу на виду) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Параметры расчёта</div>
+        <div class="card-sub">Любое изменение сразу пересчитывает всю страницу</div>
+      </div>
+      <button class="btn-export" id="resetBtn">Сбросить нишу</button>
+    </div>
+    <div class="params-grid" id="mainParams"></div>
+    <details>
+      <summary>Ещё параметры (упаковка, налог, реклама, число повторов)</summary>
+      <div class="extra-grid" id="extraParams"></div>
+    </details>
+  </section>
+
+  <!-- 6. Короткая памятка -->
+  <section class="card">
+    <div class="notes-grid">
+      <div>
+        <h4>Как спасаться от автоакций без ежеминутного пинга</h4>
+        <ul>
+          <li><strong>Ozon API:</strong> включить <code>min_price_for_auto_actions_enabled</code> и продлевать 30-дневный таймер раз в 14 дней через <code>/v1/product/action/timer/update</code>. Проверка/выход — <code>/v2/actions/auto-add/products/*</code> раз в 15–30 мин (в распродажу — 3–5 мин).</li>
+          <li><strong>WB API:</strong> прямого «выйти из акции» нет — выход делается подъёмом цены выше планки. Читать батчами <code>GET /api/v2/list/goods/filter</code>, учитывать карантин цен и паузы по <code>X-Ratelimit-Retry</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Правила РФ (2027)</h4>
+        <ul>
+          <li><strong>Вкладыши / QR в коробки запрещены:</strong> WB — 50 000 ₽ за бонус за отзыв и бан за увод; Ozon — 200+ баллов и штрафы 30–500K ₽; ЯМ — падение индекса качества ниже 40 и блокировка.</li>
+          <li><strong>Перевод повторов на свой сайт / MAX / VK</strong> закладывается честно не на 100%, а по ползунку выше — через бренд-поиск, соцсети, рассылки и свои каналы (с 1 января 2027 реклама в TG/YouTube под штрафами, поэтому упор на сайт + VK + MAX).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const PRESETS = {
+  default:   { name: 'Дом и авто',       cogs: 35, mpFee: 47, delivery: 290, pack: 50, acq: 1.5, ret: 8,  tax: 7, adCold: 25, adWarm: 4, fixed: 5000, orders: 1000, repeatRate: 40, extra6: 1.5, extra12: 3.0, shiftPct: 65 },
+  cosmetics: { name: 'Косметика и БАДы', cogs: 28, mpFee: 48, delivery: 240, pack: 45, acq: 1.2, ret: 4,  tax: 7, adCold: 28, adWarm: 4, fixed: 5000, orders: 1500, repeatRate: 65, extra6: 2.2, extra12: 4.5, shiftPct: 75 },
+  clothes:   { name: 'Одежда и обувь',   cogs: 32, mpFee: 50, delivery: 320, pack: 60, acq: 1.5, ret: 35, tax: 7, adCold: 24, adWarm: 6, fixed: 6000, orders: 1200, repeatRate: 45, extra6: 1.3, extra12: 2.6, shiftPct: 55 },
+  tech:      { name: 'Техника и мебель', cogs: 55, mpFee: 36, delivery: 450, pack: 90, acq: 1.5, ret: 5,  tax: 7, adCold: 14, adWarm: 3, fixed: 8000, orders: 500,  repeatRate: 15, extra6: 0.5, extra12: 1.0, shiftPct: 60 }
+};
+
+const MAIN_PARAMS = [
+  { id: 'cogs',       label: 'Себестоимость (COGS)',   min: 10, max: 75, step: 1, unit: '%',  hint: 'Закуп + доставка до склада' },
+  { id: 'mpFee',      label: 'Нагрузка WB / Ozon',     min: 25, max: 65, step: 1, unit: '%',  hint: 'Комиссия, логистика, хранение, автоакции' },
+  { id: 'delivery',   label: 'Доставка СДЭК (ПВЗ)',    min: 120, max: 900, step: 10, unit: ' ₽', hint: 'Средний тариф на своём сайте' },
+  { id: 'ret',        label: 'Невыкупы / возвраты',    min: 0, max: 55, step: 1, unit: '%',   hint: 'Удорожает логистику (туда-обратно)' },
+  { id: 'repeatRate', label: 'Повторные клиенты',      min: 0, max: 90, step: 5, unit: '%',   hint: 'Доля покупателей, вернувшихся снова' },
+  { id: 'shiftPct',   label: 'Перевод повторов к себе',min: 0, max: 100, step: 5, unit: '%',  hint: 'Какая часть повторов ушла на сайт / MAX / VK' }
+];
+
+const EXTRA_PARAMS = [
+  { id: 'pack',    label: 'Упаковка и сборка',      min: 15, max: 250, step: 5, unit: ' ₽', hint: 'Коробка + сборщик' },
+  { id: 'acq',     label: 'Эквайринг (СБП / карта)',min: 0.4, max: 3.5, step: 0.1, unit: '%', hint: 'СБП ≈ 0,4–0,7%, карты ≈ 2,2–2,9%' },
+  { id: 'tax',     label: 'Налог (УСН + взносы)',   min: 1, max: 15, step: 0.5, unit: '%', hint: 'Эффективная ставка от выручки' },
+  { id: 'adCold',  label: 'Реклама: 1-й заказ',     min: 5, max: 45, step: 1, unit: '%', hint: 'VK Реклама / Директ' },
+  { id: 'adWarm',  label: 'Удержание: повтор',      min: 0, max: 20, step: 1, unit: '%', hint: 'Рассылка MAX / VK / email' },
+  { id: 'fixed',   label: 'Фикс. расходы сайта/мес',min: 0, max: 30000, step: 500, unit: ' ₽', hint: 'Хостинг + 54-ФЗ + CMS/MAX' },
+  { id: 'orders',  label: 'Заказов в месяц',        min: 100, max: 10000, step: 100, unit: ' шт', hint: 'Делит фикс. расходы на 1 заказ' },
+  { id: 'extra6',  label: 'Повторов за 6 мес.',     min: 0, max: 6, step: 0.1, unit: ' шт', hint: 'На одного вернувшегося клиента' },
+  { id: 'extra12', label: 'Повторов за 12 мес.',    min: 0, max: 12, step: 0.2, unit: ' шт', hint: 'На одного вернувшегося клиента' }
+];
+
+const TICKETS = [800, 1500, 3500, 8000];
+const state = { preset: 'default', p: { ...PRESETS.default }, h: 6, ticket: 3500 };
+
+const fmtRub = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('ru-RU') + ' ₽';
+const fmtDiff = n => (n >= 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('ru-RU') + ' ₽';
+const fmtPct = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(1).replace('.', ',') + '%';
+const fmtNum = (n, d = 2) => n.toFixed(d).replace('.', ',');
+
+function calcUnit(ticket, p) {
+  const cogs = ticket * (p.cogs / 100);
+  const tax = ticket * (p.tax / 100);
+  const mpFeeRub = ticket * (p.mpFee / 100);
+  const mpProfit = ticket - cogs - mpFeeRub - tax;
+
+  const retRate = p.ret / 100;
+  const effDeliv = p.delivery * (1 + retRate * 1.45) / Math.max(0.25, 1 - retRate * 0.6);
+  const retExtra = effDeliv - p.delivery;
+  const acq = ticket * (p.acq / 100);
+  const fixedPer = p.orders > 0 ? p.fixed / p.orders : 0;
+
+  const adCold = ticket * (p.adCold / 100);
+  const adWarm = ticket * (p.adWarm / 100);
+
+  const ownCold = ticket - cogs - tax - p.delivery - retExtra - p.pack - acq - fixedPer - adCold;
+  const ownWarm = ticket - cogs - tax - p.delivery - retExtra - p.pack - acq - fixedPer - adWarm;
+
+  return { ticket, cogs, tax, mpFeeRub, mpProfit, delivery: p.delivery, retExtra, effDeliv, pack: p.pack, acq, fixedPer, adCold, adWarm, ownCold, ownWarm };
+}
+
+function calcHorizon(ticket, p, h) {
+  const u = calcUnit(ticket, p);
+  const rep = h === 1 ? 0 : (p.repeatRate / 100) * (h === 6 ? p.extra6 : p.extra12);
+  const totalOrders = 1 + rep;
+  const shifted = rep * (p.shiftPct / 100);
+  const stayedMp = rep - shifted;
+
+  const revenue = ticket * totalOrders;
+  const mp = u.mpProfit * totalOrders;
+  const ownCold = u.ownCold + u.ownWarm * rep;
+  const hybrid = u.mpProfit * (1 + stayedMp) + u.ownWarm * shifted;
+
+  // На 1 заказе гибрид равен МП (повторов ещё нет), поэтому для ясности показываем и ownWarm отдельно
+  const deltaHybrid = hybrid - mp;
+  const deltaCold = ownCold - mp;
+
+  return { u, h, rep, totalOrders, shifted, stayedMp, revenue, mp, ownCold, hybrid, deltaHybrid, deltaCold };
+}
+
+function findBreakEvenWarm(p) {
+  for (let t = 200; t <= 40000; t += 25) {
+    const u = calcUnit(t, p);
+    if (u.ownWarm >= u.mpProfit) return t;
+  }
+  return null;
+}
+
+function getVerdict(r) {
+  if (r.h === 1) {
+    if (r.u.ownCold > r.u.mpProfit) return { cls: 'good', text: 'Выгодно сразу' };
+    if (r.u.ownWarm > r.u.mpProfit) return { cls: 'mid',  text: 'На повторах' };
+    return { cls: 'bad', text: 'Невыгодно' };
+  }
+  if (r.deltaCold > 0 && r.deltaHybrid > 0) return { cls: 'good', text: 'Выгодно' };
+  if (r.deltaHybrid > 0) return { cls: 'mid', text: 'Через гибрид' };
+  return { cls: 'bad', text: 'Невыгодно' };
+}
+
+function buildSliders(containerId, list) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = list.map(d => `
+    <div class="param">
+      <label><span>${d.label}</span><strong id="lbl_${d.id}"></strong></label>
+      <input type="range" id="in_${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${state.p[d.id]}">
+      <div class="param-hint">${d.hint}</div>
+    </div>`).join('');
+  list.forEach(d => {
+    document.getElementById('in_' + d.id).addEventListener('input', e => {
+      state.p[d.id] = parseFloat(e.target.value);
+      syncLabels();
+      render();
+    });
+  });
+}
+
+function syncLabels() {
+  [...MAIN_PARAMS, ...EXTRA_PARAMS].forEach(d => {
+    const input = document.getElementById('in_' + d.id);
+    if (input) input.value = state.p[d.id];
+    const lbl = document.getElementById('lbl_' + d.id);
+    if (lbl) {
+      const v = state.p[d.id];
+      lbl.textContent = (d.step < 1 ? v.toFixed(1).replace('.', ',') : Math.round(v).toLocaleString('ru-RU')) + d.unit;
+    }
+  });
+}
+
+function render() {
+  const p = state.p;
+  const h = state.h;
+  const r = calcHorizon(state.ticket, p, h);
+  const hName = h === 1 ? '1 заказ' : `${h} мес.`;
+
+  // Clear formula line
+  document.getElementById('cohortLine').innerHTML = h === 1
+    ? `Выбрано: <strong>${PRESETS[state.preset].name}</strong> · Чек <strong>${fmtRub(state.ticket)}</strong> · Расчёт на <strong>1 заказ</strong> (повторные заказы учитываются на горизонтах 6 и 12 мес.)`
+    : `Выбрано: <strong>${PRESETS[state.preset].name}</strong> · Чек <strong>${fmtRub(state.ticket)}</strong> · За <strong>${h} мес.</strong> на 1 клиента: <strong>1,00</strong> первый заказ + <strong>${fmtNum(r.rep)}</strong> повторных (<strong>${fmtNum(r.shifted)}</strong> переведены на свой сайт/MAX/VK, <strong>${fmtNum(r.stayedMp)}</strong> остались на МП)`;
+
+  // 1. KPIs — clear, honest, identical format
+  const primaryVal = h === 1 ? r.u.ownWarm : r.hybrid;
+  const primaryLabel = h === 1 ? 'Повторный заказ на своём сайте' : `Гибрид: МП → свой сайт (${hName})`;
+  const primaryDiff = primaryVal - r.mp;
+  const primaryPct = r.mp > 0 ? (primaryDiff / r.mp) * 100 : 0;
+  const beWarm = findBreakEvenWarm(p);
+
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi">
+      <div class="kpi-lbl">WB / Ozon (${hName})</div>
+      <div class="kpi-val ${r.mp < 0 ? 'red' : ''}">${fmtRub(r.mp)}</div>
+      <div class="kpi-ctx">Выручка <strong>${fmtRub(r.revenue)}</strong> · ${fmtNum(r.totalOrders)} зак. · все под ${p.mpFee}%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">${primaryLabel}</div>
+      <div class="kpi-val ${primaryVal >= r.mp ? 'green' : 'red'}">${fmtRub(primaryVal)}</div>
+      <div class="kpi-ctx">${h === 1 ? 'Свой трафик / MAX / VK (без холодной рекламы)' : `1-й заказ с МП, ${p.shiftPct}% повторов на своём сайте`}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Разница к WB / Ozon (${hName})</div>
+      <div class="kpi-val ${primaryDiff >= 0 ? 'green' : 'red'}">${fmtDiff(primaryDiff)}</div>
+      <div class="kpi-ctx">${r.mp > 0 ? `Это <strong>${fmtPct(primaryPct)}</strong> к прибыли МП` : 'МП в минусе'} · Порог чека (повторы): <strong>${beWarm ? 'от ' + fmtRub(beWarm) : 'нет'}</strong></div>
+    </div>`;
+
+  // 2a. Left chart: 3 channels for current horizon, zero-based
+  const chItems = h === 1
+    ? [
+        { name: 'WB / Ozon', val: r.mp, color: '#64748b' },
+        { name: 'Свой сайт\n(холод. рекл.)', val: r.u.ownCold, color: '#f59e0b' },
+        { name: 'Свой сайт\n(свой / повтор)', val: r.u.ownWarm, color: '#15803d' }
+      ]
+    : [
+        { name: 'WB / Ozon\n(все на МП)', val: r.mp, color: '#64748b' },
+        { name: 'Свой сайт\n(с холод. CAC)', val: r.ownCold, color: '#f59e0b' },
+        { name: 'Гибрид\n(МП → свой)', val: r.hybrid, color: '#15803d' }
+      ];
+
+  document.getElementById('leftChartTitle').textContent = `Прибыль с 1 клиента · чек ${fmtRub(state.ticket)} (${hName})`;
+  document.getElementById('leftChartSub').textContent = `Все столбцы от 0 ₽ (отрицательная прибыль показана красным)`;
+
+  const maxLeft = Math.max(200, ...chItems.map(x => Math.max(0, x.val)));
+  const px = v => v <= 0 ? 4 : Math.max(6, Math.round((v / maxLeft) * 155));
+
+  document.getElementById('channelChart').innerHTML = chItems.map(x => `
+    <div class="bar-col">
+      <div class="bar-val ${x.val < 0 ? 'neg' : ''}">${fmtRub(x.val)}</div>
+      <div class="bar" style="height:${px(x.val)}px; background:${x.val < 0 ? '#b91c1c' : x.color};"></div>
+    </div>`).join('');
+  document.getElementById('channelLabels').innerHTML = chItems.map(x =>
+    `<div class="bar-lbl">${x.name.replace('\n', '<br>')}</div>`).join('');
+
+  // 2b. Right chart: FIXED shared scale across 1, 6, 12 months so switching horizon is crystal clear
+  const hList = [1, 6, 12].map(hz => calcHorizon(state.ticket, p, hz));
+  const maxRight = Math.max(200, ...hList.flatMap(x => [x.mp, x.h === 1 ? x.u.ownWarm : x.hybrid]));
+  const pxR = v => v <= 0 ? 4 : Math.max(6, Math.round((v / maxRight) * 155));
+
+  document.getElementById('rightChartSub').textContent = `Чек ${fmtRub(state.ticket)} · справа в «1 заказ» показан повторный заказ на своём сайте`;
+  document.getElementById('horizonChart').innerHTML = hList.map(x => {
+    const rightVal = x.h === 1 ? x.u.ownWarm : x.hybrid;
+    return `
+      <div class="h-group ${x.h === h ? 'active' : ''}">
+        <div class="h-pair">
+          <div class="h-one">
+            <div class="bar-val ${x.mp < 0 ? 'neg' : ''}">${Math.round(x.mp).toLocaleString('ru-RU')}</div>
+            <div class="bar" style="height:${pxR(x.mp)}px; background:${x.mp < 0 ? '#b91c1c' : '#64748b'};"></div>
+          </div>
+          <div class="h-one">
+            <div class="bar-val ${rightVal < 0 ? 'neg' : ''}">${Math.round(rightVal).toLocaleString('ru-RU')}</div>
+            <div class="bar" style="height:${pxR(rightVal)}px; background:${rightVal < 0 ? '#b91c1c' : '#15803d'};"></div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  document.getElementById('horizonLabels').innerHTML = hList.map(x =>
+    `<div class="h-lbl ${x.h === h ? 'active' : ''}">${x.h === 1 ? '1 заказ' : x.h + ' мес.'}</div>`).join('');
+
+  // 3. Tickets table (right-aligned numbers, consistent ₽ formatting)
+  const list = [...TICKETS];
+  if (!list.includes(state.ticket)) list.push(state.ticket);
+  document.getElementById('tableTitle').textContent = `Сравнение по чекам (горизонт: ${hName})`;
+
+  document.getElementById('ticketsTable').innerHTML = `
+    <thead>
+      <tr>
+        <th>Чек</th>
+        <th>Выручка / клиент</th>
+        <th>WB / Ozon</th>
+        <th>Свой (холод)</th>
+        <th>${h === 1 ? 'Свой (повтор)' : 'Гибрид (МП → свой)'}</th>
+        <th>Разница к МП</th>
+        <th>Вывод</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${list.map(t => {
+        const rr = calcHorizon(t, p, h);
+        const col = h === 1 ? rr.u.ownWarm : rr.hybrid;
+        const dlt = col - rr.mp;
+        const v = getVerdict(rr);
+        return `
+          <tr class="click-row ${t === state.ticket ? 'selected' : ''}" data-t="${t}">
+            <td>${fmtRub(t)}${TICKETS.includes(t) ? '' : ' (свой)'}</td>
+            <td>${fmtRub(rr.revenue)}</td>
+            <td class="${rr.mp < 0 ? 'neg' : ''}">${fmtRub(rr.mp)}</td>
+            <td class="${rr.ownCold < 0 ? 'neg' : ''}">${fmtRub(rr.ownCold)}</td>
+            <td class="${col >= rr.mp ? 'pos' : 'neg'}">${fmtRub(col)}</td>
+            <td class="${dlt >= 0 ? 'pos' : 'neg'}">${fmtDiff(dlt)}</td>
+            <td><span class="tag ${v.cls}">${v.text}</span></td>
+          </tr>`;
+      }).join('')}
+    </tbody>`;
+
+  document.querySelectorAll('#ticketsTable .click-row').forEach(row => {
+    row.addEventListener('click', () => {
+      state.ticket = parseFloat(row.dataset.t);
+      document.getElementById('customTicket').value = state.ticket;
+      render();
+    });
+  });
+
+  // 4. Exact unit breakdown (reconciles to 0 ₽)
+  const u = r.u;
+  document.getElementById('unitTitle').textContent = `Из чего складывается 1 заказ на чек ${fmtRub(u.ticket)}`;
+  document.getElementById('unitTable').innerHTML = `
+    <thead>
+      <tr>
+        <th>Статья</th>
+        <th>WB / Ozon</th>
+        <th>Свой сайт (1-й заказ, холод)</th>
+        <th>Свой сайт (повтор / свой трафик)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Выручка</td><td>${fmtRub(u.ticket)}</td><td>${fmtRub(u.ticket)}</td><td>${fmtRub(u.ticket)}</td></tr>
+      <tr><td>Себестоимость (${p.cogs}%)</td><td>${fmtRub(-u.cogs)}</td><td>${fmtRub(-u.cogs)}</td><td>${fmtRub(-u.cogs)}</td></tr>
+      <tr><td>Налог УСН (${p.tax}%)</td><td>${fmtRub(-u.tax)}</td><td>${fmtRub(-u.tax)}</td><td>${fmtRub(-u.tax)}</td></tr>
+      <tr><td>Сборы МП (${p.mpFee}%)</td><td>${fmtRub(-u.mpFeeRub)}</td><td>0 ₽</td><td>0 ₽</td></tr>
+      <tr><td>Доставка СДЭК</td><td>0 ₽</td><td>${fmtRub(-u.delivery)}</td><td>${fmtRub(-u.delivery)}</td></tr>
+      <tr><td>Поправка на возвраты (${p.ret}%)</td><td>0 ₽</td><td>${fmtRub(-u.retExtra)}</td><td>${fmtRub(-u.retExtra)}</td></tr>
+      <tr><td>Упаковка + сборка</td><td>0 ₽</td><td>${fmtRub(-u.pack)}</td><td>${fmtRub(-u.pack)}</td></tr>
+      <tr><td>Эквайринг (${p.acq.toFixed(1).replace('.', ',')}%)</td><td>0 ₽</td><td>${fmtRub(-u.acq)}</td><td>${fmtRub(-u.acq)}</td></tr>
+      <tr><td>Фикс. расходы сайта (${p.fixed.toLocaleString('ru-RU')} ₽ / ${p.orders} зак)</td><td>0 ₽</td><td>${fmtRub(-u.fixedPer)}</td><td>${fmtRub(-u.fixedPer)}</td></tr>
+      <tr><td>Реклама / удержание</td><td>0 ₽</td><td>${fmtRub(-u.adCold)}</td><td>${fmtRub(-u.adWarm)}</td></tr>
+      <tr class="row-total">
+        <td>Чистая прибыль с 1 заказа</td>
+        <td class="${u.mpProfit < 0 ? 'neg' : ''}">${fmtRub(u.mpProfit)}</td>
+        <td class="${u.ownCold < 0 ? 'neg' : ''}">${fmtRub(u.ownCold)}</td>
+        <td class="${u.ownWarm >= u.mpProfit ? 'pos' : 'neg'}">${fmtRub(u.ownWarm)}</td>
+      </tr>
+    </tbody>`;
+}
+
+// Bindings
+document.querySelectorAll('#presetGroup .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.preset = btn.dataset.preset;
+    state.p = { ...PRESETS[state.preset] };
+    document.querySelectorAll('#presetGroup .chip').forEach(b => b.classList.toggle('active', b === btn));
+    syncLabels();
+    render();
+  });
+});
+
+document.querySelectorAll('#horizonSeg button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.h = parseInt(btn.dataset.h, 10);
+    document.querySelectorAll('#horizonSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+});
+
+document.getElementById('customTicket').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (v >= 200) { state.ticket = v; render(); }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  state.p = { ...PRESETS[state.preset] };
+  syncLabels();
+  render();
+});
+
+document.getElementById('exportCsv').addEventListener('click', () => {
+  const h = state.h;
+  const rows = TICKETS.map(t => {
+    const r = calcHorizon(t, state.p, h);
+    const col = h === 1 ? r.u.ownWarm : r.hybrid;
+    return [t, Math.round(r.revenue), Math.round(r.mp), Math.round(r.ownCold), Math.round(col), Math.round(col - r.mp), getVerdict(r).text].join(';');
+  });
+  const csv = ['Чек;Выручка;WB/Ozon;Свой (холод);Гибрид/Повтор;Разница к МП;Вывод', ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = `mp_vs_own_${state.preset}_${h}m.csv`;
+  a.click();
+});
+
+buildSliders('mainParams', MAIN_PARAMS);
+buildSliders('extraParams', EXTRA_PARAMS);
+syncLabels();
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>
