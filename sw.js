@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idinasite-v4';
+const CACHE_NAME = 'idinasite-v5';
 const ASSETS = [
   './',
   './index.html',
