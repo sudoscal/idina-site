@@ -1,8 +1,8 @@
-// Единый конфиг idina.site — подставь реальные ссылки VK, MAX и Email.
+// Единый конфиг idina.site — подставь ссылку MAX, когда заведёшь никнейм.
 window.SITE_CONFIG = {
   brand: "idina.site",
   domain: "https://idina.site",
-  email: "hello@idina.site",
-  vkUrl: "https://vk.com/",
-  maxUrl: "https://max.ru/"
+  email: "idina.site@vk.com",
+  vkUrl: "https://vk.com/idina.site",
+  maxUrl: ""
 };

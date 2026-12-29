@@ -8,8 +8,22 @@
   const vkEl = document.getElementById('linkVk');
   const maxEl = document.getElementById('linkMax');
   const mailEl = document.getElementById('linkEmail');
-  if (vkEl && cfg.vkUrl) vkEl.href = cfg.vkUrl;
-  if (maxEl && cfg.maxUrl) maxEl.href = cfg.maxUrl;
+  const chGrid = document.getElementById('channelsGrid');
+  if (vkEl && cfg.vkUrl) {
+    vkEl.href = cfg.vkUrl;
+    const span = vkEl.querySelector('span');
+    if (span) span.textContent = cfg.vkUrl.replace(/^https?:\/\//, '');
+  }
+  if (maxEl) {
+    if (cfg.maxUrl) {
+      maxEl.href = cfg.maxUrl;
+      maxEl.hidden = false;
+      chGrid?.classList.remove('channels-2');
+    } else {
+      maxEl.hidden = true;
+      chGrid?.classList.add('channels-2');
+    }
+  }
   if (mailEl && cfg.email) {
     mailEl.href = `mailto:${cfg.email}`;
     const span = mailEl.querySelector('span');

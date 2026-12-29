@@ -192,6 +192,7 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
 
 /* Simple direct contacts (no PD form) */
 .channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.channels.channels-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .channel-link {
   display: flex; flex-direction: column; gap: 4px;
   padding: 16px 18px; border: 1px solid var(--border-strong); border-radius: 10px;
