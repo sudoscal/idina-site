@@ -204,7 +204,7 @@
       <h1>WB / Ozon vs Свой сайт + MAX / VK</h1>
       <p class="subtitle">Честный расчёт прибыли на 1 клиента (с учётом повторных заказов и без запрещённых QR-вкладышей)</p>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;"><a href="./index.html" class="btn-export" style="text-decoration:none;">← К пакетам</a><button class="btn-export" id="exportCsv">Скачать CSV</button></div>
+    <div style="display:flex;gap:8px;align-items:center;"><a href="./index.html" class="btn-export" style="text-decoration:none;">← На главную</a><button class="btn-export" id="exportCsv">Скачать CSV</button></div>
   </header>
 
   <div class="toolbar">
@@ -224,7 +224,23 @@
 
   <div class="cohort-line" id="cohortLine"></div>
 
-  <!-- 1. Главный ответ (3 KPI) -->
+  <!-- 1. Параметры (сразу у хедера — чтобы удобно крутить цифры) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Параметры расчёта</div>
+        <div class="card-sub">Любое изменение сразу пересчитывает цифры, графики и таблицы ниже</div>
+      </div>
+      <button class="btn-export" id="resetBtn">Сбросить нишу</button>
+    </div>
+    <div class="params-grid" id="mainParams"></div>
+    <details>
+      <summary>Ещё параметры (упаковка, налог, реклама, число повторов)</summary>
+      <div class="extra-grid" id="extraParams"></div>
+    </details>
+  </section>
+
+  <!-- 2. Главный ответ (3 KPI) -->
   <section class="kpis" id="kpis"></section>
 
   <!-- 2. Графики: слева текущий горизонт, справа динамика 1 -> 6 -> 12 мес -->
@@ -287,37 +303,21 @@
     </div>
   </section>
 
-  <!-- 5. Параметры (главные сразу на виду) -->
-  <section class="card">
-    <div class="card-head">
-      <div>
-        <div class="card-title">Параметры расчёта</div>
-        <div class="card-sub">Любое изменение сразу пересчитывает всю страницу</div>
-      </div>
-      <button class="btn-export" id="resetBtn">Сбросить нишу</button>
-    </div>
-    <div class="params-grid" id="mainParams"></div>
-    <details>
-      <summary>Ещё параметры (упаковка, налог, реклама, число повторов)</summary>
-      <div class="extra-grid" id="extraParams"></div>
-    </details>
-  </section>
-
-  <!-- 6. Короткая памятка -->
+  <!-- 5. Короткая памятка -->
   <section class="card">
     <div class="notes-grid">
       <div>
-        <h4>Как спасаться от автоакций без ежеминутного пинга</h4>
+        <h4>Как читать расчёт</h4>
         <ul>
-          <li><strong>Ozon API:</strong> включить <code>min_price_for_auto_actions_enabled</code> и продлевать 30-дневный таймер раз в 14 дней через <code>/v1/product/action/timer/update</code>. Проверка/выход — <code>/v2/actions/auto-add/products/*</code> раз в 15–30 мин (в распродажу — 3–5 мин).</li>
-          <li><strong>WB API:</strong> прямого «выйти из акции» нет — выход делается подъёмом цены выше планки. Читать батчами <code>GET /api/v2/list/goods/filter</code>, учитывать карантин цен и паузы по <code>X-Ratelimit-Retry</code>.</li>
+          <li>Это <strong>модельный пример</strong> при заданных вводных, а не гарантия дохода.</li>
+          <li>Повторные заказы на своём сайте не появляются сами: они приходят из вашего внешнего трафика, поиска, соцсетей (VK, MAX) и рассылок по согласию клиента.</li>
         </ul>
       </div>
       <div>
-        <h4>Правила РФ (2027)</h4>
+        <h4>Правила РФ (2026–2027)</h4>
         <ul>
-          <li><strong>Вкладыши / QR в коробки запрещены:</strong> WB — 50 000 ₽ за бонус за отзыв и бан за увод; Ozon — 200+ баллов и штрафы 30–500K ₽; ЯМ — падение индекса качества ниже 40 и блокировка.</li>
-          <li><strong>Перевод повторов на свой сайт / MAX / VK</strong> закладывается честно не на 100%, а по ползунку выше — через бренд-поиск, соцсети, рассылки и свои каналы (с 1 января 2027 реклама в TG/YouTube под штрафами, поэтому упор на сайт + VK + MAX).</li>
+          <li><strong>Без серых схем в коробках:</strong> WB штрафует на 50 000 ₽ за бонус за отзыв; Ozon — от 200 баллов и штрафы за внешние QR/ссылки; ЯМ — роняет индекс качества.</li>
+          <li><strong>С 1 января 2027</strong> завершается переходный период ФАС по рекламе в Telegram и YouTube, поэтому в модели упор сделан на свой сайт + VK + MAX.</li>
         </ul>
       </div>
     </div>
