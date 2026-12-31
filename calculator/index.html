@@ -192,9 +192,10 @@
     .kpis, .charts-row, .params-grid, .extra-grid, .notes-grid { grid-template-columns: 1fr; }
   }
 </style>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://idina.site/calculator/">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
   <meta name="theme-color" content="#111827">
 </head>
 <body>
@@ -204,7 +205,7 @@
       <h1>WB / Ozon vs Свой сайт + MAX / VK</h1>
       <p class="subtitle">Честный расчёт прибыли на 1 клиента (с учётом повторных заказов и без запрещённых QR-вкладышей)</p>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;"><a href="./index.html" class="btn-export" style="text-decoration:none;">← На главную</a><button class="btn-export" id="exportCsv">Скачать CSV</button></div>
+    <div style="display:flex;gap:8px;align-items:center;"><a href="../" class="btn-export" style="text-decoration:none;">← На главную</a><button class="btn-export" id="exportCsv">Скачать CSV</button></div>
   </header>
 
   <div class="toolbar">
@@ -661,6 +662,6 @@ buildSliders('extraParams', EXTRA_PARAMS);
 syncLabels();
 render();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));}</script>
 </body>
 </html>

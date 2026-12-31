@@ -1,8 +1,8 @@
-const CACHE_NAME = 'idinasite-v5';
+const CACHE_NAME = 'idinasite-v6';
 const ASSETS = [
   './',
   './index.html',
-  './calculator.html',
+  './calculator/',
   './config.js',
   './styles.css',
   './app.js',
